@@ -10,7 +10,7 @@ const Login: React.FC = () => {
     const { login } = useAuth();
     const navigate = useNavigate();
     const [email, setEmail] = useState('requester@example.com');
-    const [role, setRole] = useState<UserRole>(UserRole.REQUESTER);
+    const [role, setRole] = useState<typeof UserRole[keyof typeof UserRole]>(UserRole.REQUESTER);
     const [password, setPassword] = useState('password');
 
     const handleLogin = (e: React.FormEvent) => {
@@ -48,7 +48,7 @@ const Login: React.FC = () => {
                     <Select
                         id="role"
                         value={role}
-                        onChange={(e) => setRole(e.target.value as UserRole)}
+                        onChange={(e) => setRole(e.target.value as typeof UserRole[keyof typeof UserRole])}
                     >
                         {Object.values(UserRole).map((r) => (
                             <option key={r} value={r}>{r}</option>

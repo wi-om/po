@@ -46,7 +46,7 @@ const PurchaseOrderCreate: React.FC = () => {
 
     // Purchaser
     const [selectedProfileId, setSelectedProfileId] = useState(purchaserProfiles[0].id);
-    const [purchaseLocation, setPurchaseLocation] = useState<VendorType>(VendorType.INSIDE_UAE);
+    const [purchaseLocation, setPurchaseLocation] = useState<typeof VendorType[keyof typeof VendorType]>(VendorType.INSIDE_UAE);
     const [currency, setCurrency] = useState('AED');
 
     // Vendor
@@ -117,7 +117,7 @@ const PurchaseOrderCreate: React.FC = () => {
         if (currentStep > 1) setCurrentStep(currentStep - 1);
     };
 
-    const handleSubmit = (status: POStatus) => {
+    const handleSubmit = (status: typeof POStatus[keyof typeof POStatus]) => {
         // Logic to construct PO object and save
         // Determine Approver
         let approverRole = null;

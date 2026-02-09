@@ -5,20 +5,20 @@ import type { Vendor } from '../../types';
 import { VendorType } from '../../types';
 import { DataTable } from '../../components/ui/data-table';
 import { Badge, Button } from '../../components/ui/base';
-import { Edit, Trash2, Plus } from 'lucide-react';
+import { Edit, Plus } from 'lucide-react';
 
 const AdminVendors: React.FC = () => {
     const columns = [
-        { header: 'Company Name', accessor: (v: Vendor) => v.vendor_company_name, className: 'font-medium' },
-        { header: 'Contact Person', accessor: (v: Vendor) => v.contact_person },
-        { header: 'Email', accessor: (v: Vendor) => <a href={`mailto:${v.email}`} className="text-blue-500 hover:underline">{v.email}</a> },
+        { header: 'Company Name', accessor: (vendor: Vendor) => vendor.vendor_company_name, className: 'font-medium' },
+        { header: 'Contact Person', accessor: (vendor: Vendor) => vendor.contact_person },
+        { header: 'Email', accessor: (vendor: Vendor) => <a href={`mailto:${vendor.email}`} className="text-blue-500 hover:underline">{vendor.email}</a> },
         {
-            header: 'Type', accessor: (v: Vendor) => v.vendor_type === VendorType.INSIDE_UAE ?
+            header: 'Type', accessor: (vendor: Vendor) => vendor.vendor_type === VendorType.INSIDE_UAE ?
                 <Badge variant="outline" className="bg-orange-100 text-orange-800">Inside UAE</Badge> :
                 <Badge variant="outline" className="bg-purple-100 text-purple-800">Outside UAE</Badge>
         },
         {
-            header: 'Actions', accessor: (v: Vendor) => (
+            header: 'Actions', accessor: (_vendor: Vendor) => (
                 <div className="flex space-x-2">
                     <Button variant="ghost" size="sm"><Edit className="w-4 h-4" /></Button>
                 </div>

@@ -2,19 +2,18 @@
 import React from 'react';
 import { users } from '../../mock/data';
 import type { User } from '../../types';
-import { UserRole } from '../../types';
 import { DataTable } from '../../components/ui/data-table';
 import { Badge, Button } from '../../components/ui/base';
-import { Edit, UserPlus, Trash2 } from 'lucide-react';
+import { Edit, UserPlus } from 'lucide-react';
 
 const AdminUsers: React.FC = () => {
     const columns = [
-        { header: 'Name', accessor: (u: User) => u.name, className: 'font-medium' },
-        { header: 'Email', accessor: (u: User) => u.email },
-        { header: 'Role', accessor: (u: User) => <Badge variant="outline">{u.role}</Badge> },
-        { header: 'Status', accessor: (u: User) => <Badge variant={u.is_active ? 'success' : 'destructive'} className={u.is_active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}>{u.is_active ? 'Active' : 'Inactive'}</Badge> },
+        { header: 'Name', accessor: (user: User) => user.name, className: 'font-medium' },
+        { header: 'Email', accessor: (user: User) => user.email },
+        { header: 'Role', accessor: (user: User) => <Badge variant="outline">{user.role}</Badge> },
+        { header: 'Status', accessor: (user: User) => <Badge variant={user.is_active ? 'success' : 'destructive'} className={user.is_active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}>{user.is_active ? 'Active' : 'Inactive'}</Badge> },
         {
-            header: 'Actions', accessor: (u: User) => (
+            header: 'Actions', accessor: (_user: User) => (
                 <div className="flex space-x-2">
                     <Button variant="ghost" size="sm"><Edit className="w-4 h-4" /></Button>
                 </div>

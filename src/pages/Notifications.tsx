@@ -1,14 +1,12 @@
 
 import React from 'react';
 import { notifications } from '../mock/data';
-import { useAuth } from '../context/AuthContext';
 import { NotificationStatus, NotificationType } from '../types';
 import { Card, CardContent } from '../components/ui/base';
 import { Bell, Check, AlertCircle } from 'lucide-react';
 import { formatDate } from '../utils/format';
 
 const Notifications: React.FC = () => {
-    const { user } = useAuth();
     // In real app, filter by user.id
     const userNotifications = notifications;
 

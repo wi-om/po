@@ -12,10 +12,10 @@ const companies: Company[] = [
 
 const AdminCompanies: React.FC = () => {
     const columns = [
-        { header: 'Company Name', accessor: (c: Company) => c.name, className: 'font-medium' },
-        { header: 'Address', accessor: (c: Company) => c.address },
+        { header: 'Company Name', accessor: (company: Company) => company.name, className: 'font-medium' },
+        { header: 'Address', accessor: (company: Company) => company.address },
         {
-            header: 'Actions', accessor: (c: Company) => (
+            header: 'Actions', accessor: (_company: Company) => (
                 <div className="flex space-x-2">
                     <Button variant="ghost" size="sm"><Edit className="w-4 h-4" /></Button>
                 </div>

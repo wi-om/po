@@ -1,14 +1,13 @@
 import React, { createContext, useContext, useState } from 'react';
-import type { User } from '../types';
-import { UserRole } from '../types';
+import type { User, UserRoleType } from '../types';
 import { users as mockUsers } from '../mock/data';
 
 interface AuthContextType {
     user: User | null;
-    login: (email: string, role?: UserRole) => void;
+    login: (email: string, role?: UserRoleType) => void;
     logout: () => void;
     isAuthenticated: boolean;
-    switchRole: (role: UserRole) => void; // For demo purposes to quickly switch context
+    switchRole: (role: UserRoleType) => void; // For demo purposes to quickly switch context
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -19,7 +18,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return storedUser ? JSON.parse(storedUser) : null;
     });
 
-    const login = (email: string, role?: UserRole) => {
+    const login = (email: string, role?: UserRoleType) => {
         // Mock login logic
         const foundUser = mockUsers.find(u => u.email === email) ||
             mockUsers.find(u => u.role === role) ||
@@ -36,7 +35,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         localStorage.removeItem('pom_user');
     };
 
-    const switchRole = (role: UserRole) => {
+    const switchRole = (role: UserRoleType) => {
         // Find a user with that role or mock it
         const foundUser = mockUsers.find(u => u.role === role);
         if (foundUser) {

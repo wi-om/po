@@ -10,7 +10,7 @@ import { formatCurrency, formatDate } from '../../utils/format';
 import { Plus } from 'lucide-react';
 import { cn } from '../../components/ui/base';
 
-const statusColors: Record<POStatus, string> = {
+const statusColors: Record<typeof POStatus[keyof typeof POStatus], string> = {
     [POStatus.DRAFT]: 'bg-gray-100 text-gray-800',
     [POStatus.SUBMITTED]: 'bg-blue-100 text-blue-800',
     [POStatus.APPROVED]: 'bg-green-100 text-green-800',
@@ -20,7 +20,7 @@ const statusColors: Record<POStatus, string> = {
 
 const PurchaseOrderList: React.FC = () => {
     const navigate = useNavigate();
-    const [filterStatus, setFilterStatus] = useState<POStatus | 'ALL'>('ALL');
+    const [filterStatus, setFilterStatus] = useState<typeof POStatus[keyof typeof POStatus] | 'ALL'>('ALL');
     const [searchTerm, setSearchTerm] = useState('');
 
     const filteredData = purchaseOrders.filter((po) => {
@@ -72,7 +72,7 @@ const PurchaseOrderList: React.FC = () => {
                 <div className="w-full sm:w-48">
                     <Select
                         value={filterStatus}
-                        onChange={(e) => setFilterStatus(e.target.value as POStatus | 'ALL')}
+                        onChange={(e) => setFilterStatus(e.target.value as typeof POStatus[keyof typeof POStatus] | 'ALL')}
                     >
                         <option value="ALL">All Statuses</option>
                         {Object.values(POStatus).map((s) => (
