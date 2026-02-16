@@ -17,7 +17,7 @@ import {
     ChevronRight,
     Search
 } from 'lucide-react';
-import { Button } from '../components/ui/base';
+
 
 const DashboardLayout: React.FC = () => {
     const { user, logout } = useAuth();

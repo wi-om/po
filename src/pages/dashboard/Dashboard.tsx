@@ -1,6 +1,6 @@
 import React from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { Card, CardContent } from '../../components/ui/base';
+
 import { PlusCircle, FileText, Upload, CheckCircle, Ban, TrendingUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { UserRole } from '../../types';

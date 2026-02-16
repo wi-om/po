@@ -4,6 +4,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { PORepository } from '../../utils/storage';
 import { POStatus, UserRole } from '../../types';
 import { useAuth } from '../../context/AuthContext';
+import { useToast } from '../../context/ToastContext';
 import { Button, Card, CardContent, CardHeader, CardTitle, Badge } from '../../components/ui/base';
 import { formatCurrency, formatDate } from '../../utils/format';
 import { Check, X, Printer, ArrowLeft, Edit } from 'lucide-react';
@@ -13,6 +14,7 @@ const PurchaseOrderDetail: React.FC = () => {
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
     const { user } = useAuth();
+    const { showToast } = useToast();
     const [po, setPo] = useState(PORepository.getById(id || ''));
 
     const [isApproveModalOpen, setIsApproveModalOpen] = useState(false);
@@ -30,7 +32,7 @@ const PurchaseOrderDetail: React.FC = () => {
         const updated = { ...po, status: POStatus.APPROVED, approved_at: new Date().toISOString() };
         PORepository.save(updated as any);
         setPo(updated as any);
-        alert('PO Approved Successfully!');
+        showToast('Purchase Order Approved Successfully!', 'success');
         setIsApproveModalOpen(false);
         navigate('/purchase-orders');
     };
@@ -40,7 +42,7 @@ const PurchaseOrderDetail: React.FC = () => {
         const updated = { ...po, status: POStatus.REJECTED };
         PORepository.save(updated as any);
         setPo(updated as any);
-        alert(`PO Rejected: ${rejectionReason}`);
+        showToast(`Purchase Order Rejected: ${rejectionReason}`, 'warning');
         setIsRejectModalOpen(false);
         navigate('/purchase-orders');
     };

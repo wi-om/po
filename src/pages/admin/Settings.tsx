@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import { mockSettings } from '../../mock/data';
+import { useToast } from '../../context/ToastContext';
 import type { Settings } from '../../types';
 import { Button } from '../../components/ui/base';
 import { Input, Label } from '../../components/ui/form-elements';
@@ -10,6 +11,8 @@ const SettingsPage: React.FC = () => {
     const [settings, setSettings] = useState<Settings>(mockSettings);
     const [currencies, setCurrencies] = useState(mockSettings.allowed_currencies.join(', '));
 
+    const { showToast } = useToast();
+
     const handleSave = () => {
         const newSettings = {
             ...settings,
@@ -18,7 +21,7 @@ const SettingsPage: React.FC = () => {
         // Mock save
         Object.assign(mockSettings, newSettings);
         localStorage.setItem('pom_settings', JSON.stringify(newSettings));
-        alert('Settings Saved!');
+        showToast('System Settings updated successfully!', 'success');
     };
 
     return (

@@ -15,7 +15,7 @@ const AdminCompanies: React.FC = () => {
         { header: 'Company Name', accessor: (c: Company) => c.name, className: 'font-medium' },
         { header: 'Address', accessor: (c: Company) => c.address },
         {
-            header: 'Actions', accessor: (c: Company) => (
+            header: 'Actions', accessor: () => (
                 <div className="flex space-x-2">
                     <Button variant="ghost" size="sm"><Edit className="w-4 h-4" /></Button>
                 </div>

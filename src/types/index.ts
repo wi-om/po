@@ -1,44 +1,50 @@
 
-export enum UserRole {
-  REQUESTER = 'REQUESTER',
-  MANAGER = 'MANAGER',
-  CEO = 'CEO',
-  ADMIN = 'ADMIN',
-}
+export const UserRole = {
+  REQUESTER: 'REQUESTER',
+  MANAGER: 'MANAGER',
+  CEO: 'CEO',
+  ADMIN: 'ADMIN',
+} as const;
+export type UserRole = (typeof UserRole)[keyof typeof UserRole];
 
-export enum POStatus {
-  DRAFT = 'DRAFT',
-  SUBMITTED = 'SUBMITTED',
-  APPROVED = 'APPROVED',
-  REJECTED = 'REJECTED',
-  CLOSED = 'CLOSED',
-}
+export const POStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CLOSED: 'CLOSED',
+} as const;
+export type POStatus = (typeof POStatus)[keyof typeof POStatus];
 
-export enum PurchaseLocation {
-  INSIDE_UAE = 'INSIDE_UAE',
-  OUTSIDE_UAE = 'OUTSIDE_UAE',
-}
+export const PurchaseLocation = {
+  INSIDE_UAE: 'INSIDE_UAE',
+  OUTSIDE_UAE: 'OUTSIDE_UAE',
+} as const;
+export type PurchaseLocation = (typeof PurchaseLocation)[keyof typeof PurchaseLocation];
 
-export enum LineType {
-  SERVICE = 'SERVICE',
-  GOODS = 'GOODS',
-  MANUFACTURING = 'MANUFACTURING',
-}
+export const LineType = {
+  SERVICE: 'SERVICE',
+  GOODS: 'GOODS',
+  MANUFACTURING: 'MANUFACTURING',
+} as const;
+export type LineType = (typeof LineType)[keyof typeof LineType];
 
-export enum NotificationType {
-  APPROVAL_REQUEST = 'APPROVAL_REQUEST',
-  APPROVED = 'APPROVED',
-  REJECTED = 'REJECTED',
-  ESCALATION = 'ESCALATION',
-  AUTO_CLOSED = 'AUTO_CLOSED',
-}
+export const NotificationType = {
+  APPROVAL_REQUEST: 'APPROVAL_REQUEST',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  ESCALATION: 'ESCALATION',
+  AUTO_CLOSED: 'AUTO_CLOSED',
+} as const;
+export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType];
 
-export enum NotificationStatus {
-  PENDING = 'PENDING',
-  SENT = 'SENT',
-  FAILED = 'FAILED',
-  READ = 'READ',
-}
+export const NotificationStatus = {
+  PENDING: 'PENDING',
+  SENT: 'SENT',
+  FAILED: 'FAILED',
+  READ: 'READ',
+} as const;
+export type NotificationStatus = (typeof NotificationStatus)[keyof typeof NotificationStatus];
 
 export interface User {
   id: string;

@@ -1,13 +1,13 @@
 import React from 'react';
 import { notifications } from '../mock/data';
-import { useAuth } from '../context/AuthContext';
+
 import { NotificationStatus, NotificationType } from '../types';
 import { Bell, CheckCircle, XCircle, Info, Clock, CheckCheck } from 'lucide-react';
 import { formatDate } from '../utils/format';
 import { Button } from '../components/ui/base';
 
 const Notifications: React.FC = () => {
-    const { user } = useAuth();
+    // const { user } = useAuth();
     // In real app, filter by user.id
     const userNotifications = notifications;
 
@@ -54,8 +54,8 @@ const Notifications: React.FC = () => {
                             <div
                                 key={notif.id}
                                 className={`group relative flex gap-5 p-5 rounded-2xl border transition-all duration-200 ${isUnread
-                                        ? 'bg-white border-blue-100 shadow-[0_2px_8px_-2px_rgba(59,130,246,0.1)]'
-                                        : 'bg-white border-slate-100 hover:border-slate-200'
+                                    ? 'bg-white border-blue-100 shadow-[0_2px_8px_-2px_rgba(59,130,246,0.1)]'
+                                    : 'bg-white border-slate-100 hover:border-slate-200'
                                     }`}
                             >
                                 {/* Left Icon */}

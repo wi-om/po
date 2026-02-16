@@ -1,8 +1,6 @@
 import type {
-    ApprovalRecord,
     Notification,
     PurchaserProfile,
-    RejectionLog,
     Settings,
     User,
     Vendor,

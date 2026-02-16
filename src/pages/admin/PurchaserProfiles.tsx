@@ -4,7 +4,7 @@ import { purchaserProfiles } from '../../mock/data';
 import type { PurchaserProfile } from '../../types';
 import { DataTable } from '../../components/ui/data-table';
 import { Button } from '../../components/ui/base';
-import { Edit, Trash2, Plus } from 'lucide-react';
+import { Edit, Plus } from 'lucide-react';
 
 const AdminPurchaserProfiles: React.FC = () => {
     const columns = [
@@ -13,9 +13,9 @@ const AdminPurchaserProfiles: React.FC = () => {
         { header: 'Email', accessor: (p: PurchaserProfile) => <a href={`mailto:${p.email}`} className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">{p.email}</a> },
         { header: 'TRN', accessor: (p: PurchaserProfile) => <span className="font-mono text-slate-500">{p.trn || '-'}</span> },
         {
-            header: 'Actions', accessor: (p: PurchaserProfile) => (
-                <div className="flex space-x-1 justify-end">
-                    <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-slate-400 hover:text-slate-900">
+            header: 'Actions', accessor: () => (
+                <div className="flex space-x-1 justify-end" onClick={(e) => e.stopPropagation()}>
+                    <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-slate-400 hover:text-slate-900" onClick={() => console.log('Edit profile')}>
                         <Edit className="w-4 h-4" />
                     </Button>
                 </div>

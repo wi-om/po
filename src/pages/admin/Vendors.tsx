@@ -17,7 +17,7 @@ const AdminVendors: React.FC = () => {
                 <Badge className="bg-purple-50 text-purple-600 border border-purple-200">International</Badge>
         },
         {
-            header: 'Actions', accessor: (v: Vendor) => (
+            header: 'Actions', accessor: () => (
                 <div className="flex space-x-1 justify-end">
                     <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-slate-400 hover:text-slate-900">
                         <Edit className="w-4 h-4" />

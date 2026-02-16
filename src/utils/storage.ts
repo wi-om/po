@@ -6,10 +6,7 @@ import type {
     PurchaseOrder,
     Settings
 } from "../types";
-import {
-    POStatus,
-    UserRole
-} from "../types";
+
 import {
     users as initialUsers,
     vendors as initialVendors,

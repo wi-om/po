@@ -1,6 +1,7 @@
 import React from 'react';
 import { purchaseOrders } from '../../mock/data';
 import { useAuth } from '../../context/AuthContext';
+import { useToast } from '../../context/ToastContext';
 import type { PurchaseOrder } from '../../types';
 import { POStatus } from '../../types';
 import { DataTable } from '../../components/ui/data-table';
@@ -19,17 +20,19 @@ const PendingApprovals: React.FC = () => {
         po.current_approver_role === user?.role
     );
 
+    const { showToast } = useToast();
+
     const handleQuickApprove = (e: React.MouseEvent, po: PurchaseOrder) => {
         e.stopPropagation();
         // In real app call API
-        alert(`Approved ${po.po_number}`);
+        showToast(`Approved ${po.po_number}`, 'success');
         // Update mock state locally if needed or refresh
     };
 
     const columns = [
         { header: 'PO Number', accessor: (po: PurchaseOrder) => po.po_number, className: "font-mono font-medium text-slate-700" },
         { header: 'Date', accessor: (po: PurchaseOrder) => formatDate(po.po_date) },
-        { header: 'Requester', accessor: (po: PurchaseOrder) => 'John Requester' }, // Mock name
+        { header: 'Requester', accessor: () => 'John Requester' }, // Mock name
         { header: 'Vendor', accessor: (po: PurchaseOrder) => po.vendor_snapshot?.vendor_company_name },
         { header: 'Total', accessor: (po: PurchaseOrder) => formatCurrency(po.total_amount, po.currency), className: "font-mono text-right font-semibold text-slate-900" },
         {
