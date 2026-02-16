@@ -17,41 +17,45 @@ import AdminCompanies from './pages/admin/Companies';
 import AdminPurchaserProfiles from './pages/admin/PurchaserProfiles';
 import AdminVendors from './pages/admin/Vendors';
 
+import { ToastProvider } from './context/ToastContext';
+
 const App: React.FC = () => {
   return (
-    <AuthProvider>
-      <Router>
-        <Routes>
-          {/* Public Routes */}
-          <Route element={<AuthLayout />}>
-            <Route path="/login" element={<Login />} />
-          </Route>
+    <ToastProvider>
+      <AuthProvider>
+        <Router>
+          <Routes>
+            {/* Public Routes */}
+            <Route element={<AuthLayout />}>
+              <Route path="/login" element={<Login />} />
+            </Route>
 
-          {/* Protected Routes */}
-          <Route element={<DashboardLayout />}>
-            <Route path="/" element={<Dashboard />} />
+            {/* Protected Routes */}
+            <Route element={<DashboardLayout />}>
+              <Route path="/" element={<Dashboard />} />
 
-            <Route path="/purchase-orders" element={<PurchaseOrderList />} />
-            <Route path="/purchase-orders/create" element={<PurchaseOrderCreate />} />
-            <Route path="/purchase-orders/:id" element={<PurchaseOrderDetail />} />
+              <Route path="/purchase-orders" element={<PurchaseOrderList />} />
+              <Route path="/purchase-orders/create" element={<PurchaseOrderCreate />} />
+              <Route path="/purchase-orders/:id" element={<PurchaseOrderDetail />} />
 
-            <Route path="/approvals/pending" element={<PendingApprovals />} />
+              <Route path="/approvals/pending" element={<PendingApprovals />} />
 
-            <Route path="/notifications" element={<Notifications />} />
+              <Route path="/notifications" element={<Notifications />} />
 
-            {/* Admin Routes */}
-            <Route path="/admin/users" element={<AdminUsers />} />
-            <Route path="/admin/companies" element={<AdminCompanies />} />
-            <Route path="/admin/purchaser-profiles" element={<AdminPurchaserProfiles />} />
-            <Route path="/admin/vendors" element={<AdminVendors />} />
-            <Route path="/admin/settings" element={<SettingsPage />} />
-          </Route>
+              {/* Admin Routes */}
+              <Route path="/admin/users" element={<AdminUsers />} />
+              <Route path="/admin/companies" element={<AdminCompanies />} />
+              <Route path="/admin/purchaser-profiles" element={<AdminPurchaserProfiles />} />
+              <Route path="/admin/vendors" element={<AdminVendors />} />
+              <Route path="/admin/settings" element={<SettingsPage />} />
+            </Route>
 
-          {/* Catch all */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Router>
-    </AuthProvider>
+            {/* Catch all */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Router>
+      </AuthProvider>
+    </ToastProvider>
   );
 };
 

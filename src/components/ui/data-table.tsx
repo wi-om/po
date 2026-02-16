@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { cn } from './base';
 
@@ -14,15 +13,15 @@ interface DataTableProps<T> {
 
 export function DataTable<T extends { id: string | number }>({ data, columns, onRowClick }: DataTableProps<T>) {
     return (
-        <div className="rounded-md border overflow-hidden">
-            <table className="w-full text-sm">
-                <thead className="bg-gray-100 dark:bg-gray-800">
-                    <tr className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
+        <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+            <table className="w-full text-sm hover:shadow-sm transition-shadow">
+                <thead className="bg-slate-50/50 border-b border-slate-100">
+                    <tr>
                         {columns.map((col, index) => (
                             <th
                                 key={index}
                                 className={cn(
-                                    "h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0",
+                                    "h-12 px-6 text-left align-middle font-bold text-slate-500 uppercase tracking-widest text-[11px]",
                                     col.className
                                 )}
                             >
@@ -31,20 +30,20 @@ export function DataTable<T extends { id: string | number }>({ data, columns, on
                         ))}
                     </tr>
                 </thead>
-                <tbody className="[&_tr:last-child]:border-0 bg-white dark:bg-black">
+                <tbody className="divide-y divide-slate-50">
                     {data.map((row) => (
                         <tr
                             key={row.id}
                             className={cn(
-                                "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
-                                onRowClick && "cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-900"
+                                "transition-colors group hover:bg-slate-50/60",
+                                onRowClick && "cursor-pointer"
                             )}
                             onClick={() => onRowClick && onRowClick(row)}
                         >
                             {columns.map((col, index) => (
                                 <td
                                     key={index}
-                                    className={cn("p-4 align-middle [&:has([role=checkbox])]:pr-0", col.className)}
+                                    className={cn("p-4 px-6 align-middle text-slate-700 font-medium group-hover:text-slate-900 transition-colors", col.className)}
                                 >
                                     {col.accessor(row)}
                                 </td>
@@ -53,8 +52,8 @@ export function DataTable<T extends { id: string | number }>({ data, columns, on
                     ))}
                     {data.length === 0 && (
                         <tr>
-                            <td colSpan={columns.length} className="h-24 text-center">
-                                No results.
+                            <td colSpan={columns.length} className="h-32 text-center text-slate-400 text-xs uppercase tracking-widest font-semibold bg-slate-50/20">
+                                No results found
                             </td>
                         </tr>
                     )}

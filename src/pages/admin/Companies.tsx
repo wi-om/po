@@ -12,10 +12,10 @@ const companies: Company[] = [
 
 const AdminCompanies: React.FC = () => {
     const columns = [
-        { header: 'Company Name', accessor: (company: Company) => company.name, className: 'font-medium' },
-        { header: 'Address', accessor: (company: Company) => company.address },
+        { header: 'Company Name', accessor: (c: Company) => c.name, className: 'font-medium' },
+        { header: 'Address', accessor: (c: Company) => c.address },
         {
-            header: 'Actions', accessor: (_company: Company) => (
+            header: 'Actions', accessor: (c: Company) => (
                 <div className="flex space-x-2">
                     <Button variant="ghost" size="sm"><Edit className="w-4 h-4" /></Button>
                 </div>
@@ -31,7 +31,7 @@ const AdminCompanies: React.FC = () => {
                     <Plus className="mr-2 h-4 w-4" /> Add Company
                 </Button>
             </div>
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm ">
                 <DataTable data={companies} columns={columns} />
             </div>
         </div>

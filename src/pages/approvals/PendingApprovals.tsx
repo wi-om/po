@@ -7,7 +7,7 @@ import { DataTable } from '../../components/ui/data-table';
 import { Button } from '../../components/ui/base';
 import { useNavigate } from 'react-router-dom';
 import { formatCurrency, formatDate } from '../../utils/format';
-import { Check, X } from 'lucide-react';
+import { Check, X, Eye } from 'lucide-react';
 
 const PendingApprovals: React.FC = () => {
     const { user } = useAuth();
@@ -19,43 +19,51 @@ const PendingApprovals: React.FC = () => {
         po.current_approver_role === user?.role
     );
 
-    const handleQuickApprove = (e: React.MouseEvent, order: PurchaseOrder) => {
+    const handleQuickApprove = (e: React.MouseEvent, po: PurchaseOrder) => {
         e.stopPropagation();
         // In real app call API
-        alert(`Approved ${order.po_number}`);
+        alert(`Approved ${po.po_number}`);
         // Update mock state locally if needed or refresh
     };
 
     const columns = [
-        { header: 'PO Number', accessor: (order: PurchaseOrder) => order.po_number, className: "font-mono font-medium" },
-        { header: 'Date', accessor: (order: PurchaseOrder) => formatDate(order.po_date) },
-        { header: 'Requester', accessor: () => 'John Requester' }, // Mock name
-        { header: 'Vendor', accessor: (order: PurchaseOrder) => order.vendor_snapshot?.vendor_company_name },
-        { header: 'Total', accessor: (order: PurchaseOrder) => formatCurrency(order.total_amount, order.currency), className: "font-mono text-right" },
+        { header: 'PO Number', accessor: (po: PurchaseOrder) => po.po_number, className: "font-mono font-medium text-slate-700" },
+        { header: 'Date', accessor: (po: PurchaseOrder) => formatDate(po.po_date) },
+        { header: 'Requester', accessor: (po: PurchaseOrder) => 'John Requester' }, // Mock name
+        { header: 'Vendor', accessor: (po: PurchaseOrder) => po.vendor_snapshot?.vendor_company_name },
+        { header: 'Total', accessor: (po: PurchaseOrder) => formatCurrency(po.total_amount, po.currency), className: "font-mono text-right font-semibold text-slate-900" },
         {
-            header: 'Actions', accessor: (order: PurchaseOrder) => (
-                <div className="flex space-x-2">
-                    <Button size="sm" variant="outline" className="text-green-600 hover:text-green-700 hover:bg-green-50" onClick={(e) => handleQuickApprove(e, order)}>
+            header: 'Actions', accessor: (po: PurchaseOrder) => (
+                <div className="flex space-x-1 justify-end">
+                    <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-slate-400 hover:text-slate-900" onClick={(e) => { e.stopPropagation(); navigate(`/purchase-orders/${po.id}`); }}>
+                        <Eye className="w-4 h-4" />
+                    </Button>
+                    <Button size="sm" variant="outline" className="h-8 w-8 p-0 border-emerald-200 text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300" onClick={(e) => handleQuickApprove(e, po)}>
                         <Check className="w-4 h-4" />
                     </Button>
-                    <Button size="sm" variant="outline" className="text-red-600 hover:text-red-700 hover:bg-red-50" onClick={(e) => { e.stopPropagation(); navigate(`/purchase-orders/${order.id}`); }}>
+                    <Button size="sm" variant="outline" className="h-8 w-8 p-0 border-rose-200 text-rose-600 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300" onClick={(e) => { e.stopPropagation(); navigate(`/purchase-orders/${po.id}`); }}>
                         <X className="w-4 h-4" />
                     </Button>
                 </div>
-            )
+            ),
+            className: "text-right"
         },
     ];
 
     return (
-        <div className="space-y-6">
-            <h1 className="text-3xl font-bold">Pending Approvals</h1>
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border">
-                <DataTable<PurchaseOrder>
-                    data={pendingPOs}
-                    columns={columns}
-                    onRowClick={(po) => navigate(`/purchase-orders/${po.id}`)}
-                />
+        <div className="space-y-8 animate-in fade-in duration-500 max-w-[1920px] mx-auto p-8">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+                <div>
+                    <h1 className="text-3xl font-bold tracking-tight text-slate-900">Pending Approvals</h1>
+                    <p className="text-slate-500 mt-1">Review and action pending purchase orders.</p>
+                </div>
             </div>
+
+            <DataTable<PurchaseOrder>
+                data={pendingPOs}
+                columns={columns}
+                onRowClick={(po) => navigate(`/purchase-orders/${po.id}`)}
+            />
         </div>
     );
 };

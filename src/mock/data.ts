@@ -1,6 +1,8 @@
 import type {
+    ApprovalRecord,
     Notification,
     PurchaserProfile,
+    RejectionLog,
     Settings,
     User,
     Vendor,
@@ -14,7 +16,7 @@ import {
     NotificationType,
     POStatus,
     UserRole,
-    VendorType,
+    PurchaseLocation,
     LineType
 } from "../types";
 
@@ -47,7 +49,7 @@ export const vendors: Vendor[] = [
         phone: '+971559876543',
         email: 'sales@officesupplies.ae',
         address: 'Al Quoz, Dubai',
-        vendor_type: VendorType.INSIDE_UAE,
+        vendor_type: PurchaseLocation.INSIDE_UAE,
         trn: '500400300200100',
     },
     {
@@ -57,7 +59,7 @@ export const vendors: Vendor[] = [
         phone: '+14155550123',
         email: 'mike@globalelec.com',
         address: 'San Francisco, USA',
-        vendor_type: VendorType.OUTSIDE_UAE,
+        vendor_type: PurchaseLocation.OUTSIDE_UAE,
         exporter_code: 'EXP-US-999',
     },
 ];
@@ -91,14 +93,15 @@ const mockItem: PurchaseOrderItem = {
     uom: 'PCS',
     quantity: 2,
     unit_price: 5000,
-    vat_amount: 500, // 5% of 10000
-    line_total: 10500,
+    tax_rate: 5,
+    tax_amount: 500, // 5% of 10000
+    line_total: 10000,
     delivery_date: '2023-11-01',
 };
 
 const mockTerms: PurchaseOrderTerms = {
-    payment_terms: '50% advance / 50% upon delivery',
-    general_terms: 'Standard terms apply.',
+    general: 'Standard terms apply.',
+    goods_services: { appliesTo: 'GOODS', text: 'Warranty 1 year' },
     revision_no: 1,
 };
 
@@ -113,6 +116,7 @@ export const purchaseOrders: PurchaseOrder[] = [
         subtotal: 10000,
         vat_total: 500,
         currency: 'AED',
+        purchase_location: PurchaseLocation.INSIDE_UAE,
         vendor_id: 'v1',
         vendor_snapshot: vendors[0],
         purchaser_profile_id: 'p1',
@@ -139,6 +143,7 @@ export const purchaseOrders: PurchaseOrder[] = [
         subtotal: 2380,
         vat_total: 120,
         currency: 'AED',
+        purchase_location: PurchaseLocation.INSIDE_UAE,
         vendor_id: 'v1',
         purchaser_profile_id: 'p1',
         items: [],

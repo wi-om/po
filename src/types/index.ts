@@ -1,57 +1,50 @@
 
-export const UserRole = {
-  REQUESTER: 'REQUESTER',
-  MANAGER: 'MANAGER',
-  CEO: 'CEO',
-  ADMIN: 'ADMIN',
-} as const;
+export enum UserRole {
+  REQUESTER = 'REQUESTER',
+  MANAGER = 'MANAGER',
+  CEO = 'CEO',
+  ADMIN = 'ADMIN',
+}
 
-export const POStatus = {
-  DRAFT: 'DRAFT',
-  SUBMITTED: 'SUBMITTED',
-  APPROVED: 'APPROVED',
-  REJECTED: 'REJECTED',
-  CLOSED: 'CLOSED',
-} as const;
+export enum POStatus {
+  DRAFT = 'DRAFT',
+  SUBMITTED = 'SUBMITTED',
+  APPROVED = 'APPROVED',
+  REJECTED = 'REJECTED',
+  CLOSED = 'CLOSED',
+}
 
-export const VendorType = {
-  INSIDE_UAE: 'INSIDE_UAE',
-  OUTSIDE_UAE: 'OUTSIDE_UAE',
-} as const;
+export enum PurchaseLocation {
+  INSIDE_UAE = 'INSIDE_UAE',
+  OUTSIDE_UAE = 'OUTSIDE_UAE',
+}
 
-export const LineType = {
-  SERVICE: 'SERVICE',
-  GOODS: 'GOODS',
-} as const;
+export enum LineType {
+  SERVICE = 'SERVICE',
+  GOODS = 'GOODS',
+  MANUFACTURING = 'MANUFACTURING',
+}
 
-export const NotificationType = {
-  APPROVAL_REQUEST: 'APPROVAL_REQUEST',
-  APPROVED: 'APPROVED',
-  REJECTED: 'REJECTED',
-  ESCALATION: 'ESCALATION',
-  AUTO_CLOSED: 'AUTO_CLOSED',
-} as const;
+export enum NotificationType {
+  APPROVAL_REQUEST = 'APPROVAL_REQUEST',
+  APPROVED = 'APPROVED',
+  REJECTED = 'REJECTED',
+  ESCALATION = 'ESCALATION',
+  AUTO_CLOSED = 'AUTO_CLOSED',
+}
 
-export const NotificationStatus = {
-  PENDING: 'PENDING',
-  SENT: 'SENT',
-  FAILED: 'FAILED',
-  READ: 'READ',
-} as const;
-
-// Type aliases for the const objects
-export type UserRoleType = typeof UserRole[keyof typeof UserRole];
-export type POStatusType = typeof POStatus[keyof typeof POStatus];
-export type VendorTypeType = typeof VendorType[keyof typeof VendorType];
-export type LineTypeType = typeof LineType[keyof typeof LineType];
-export type NotificationTypeType = typeof NotificationType[keyof typeof NotificationType];
-export type NotificationStatusType = typeof NotificationStatus[keyof typeof NotificationStatus];
+export enum NotificationStatus {
+  PENDING = 'PENDING',
+  SENT = 'SENT',
+  FAILED = 'FAILED',
+  READ = 'READ',
+}
 
 export interface User {
   id: string;
   name: string;
   email: string;
-  role: UserRoleType;
+  role: UserRole;
   is_active: boolean;
   avatar_url?: string;
   manager_id?: string;
@@ -84,7 +77,7 @@ export interface Vendor {
   whatsapp?: string;
   email: string;
   address: string;
-  vendor_type: VendorTypeType;
+  vendor_type: PurchaseLocation;
   trn?: string;
   exporter_code?: string;
 }
@@ -92,32 +85,57 @@ export interface Vendor {
 export interface PurchaseOrderItem {
   id: string;
   item_no: number;
-  description: string;
-  remarks?: string;
-  line_type: LineTypeType;
+
+  // Universal
+  item_name?: string; // Optional SKU/Name lookup
+  description: string; // Required. Main description or first line.
+  description_lines?: string[]; // For Manufacturing mostly, but usable elsewhere
+
+  line_type: LineType;
   uom: string;
   quantity: number;
   unit_price: number;
-  vat_amount: number;
+  tax_rate: number; // Percentage, e.g. 5 for 5%
+  tax_amount: number;
   line_total: number;
-  
-  // Service optional dates
+
+  // Lead time
+  lead_time_value?: number;
+  lead_time_unit?: 'days' | 'weeks' | 'months';
+
+  remarks?: string;
+
+  // Legacy/Optional extra fields
   service_start_date?: string;
   service_end_date?: string;
-  
-  // Goods optional dates
   delivery_date?: string;
   shipment_date?: string;
   delivery_type?: string;
 }
 
+export interface POHeader {
+  id: string;
+  po_number: string;
+  po_date: string;
+  quote_date?: string;
+  quote_ref?: string;
+  currency: string;
+  purchase_location: PurchaseLocation;
+  purchase_country?: string;
+  status: POStatus;
+}
+
+// Terms are now optional blocks
 export interface PurchaseOrderTerms {
-  payment_terms: string;
-  general_terms: string;
-  service_terms?: string;
-  goods_terms?: string;
-  product_specific_terms?: string;
-  custom_terms?: string;
+  general?: string;
+  goods_services?: {
+    appliesTo: 'GOODS' | 'SERVICE' | 'BOTH';
+    text?: string;
+  };
+  specific_product?: string;
+  custom?: string;
+  delivery_terms?: string;
+  payment_terms?: string;
   revision_no: number;
 }
 
@@ -125,7 +143,7 @@ export interface ApprovalRecord {
   id: string;
   po_id: string;
   approver_id: string;
-  approver_role: UserRoleType;
+  approver_role: UserRole;
   status: 'APPROVED' | 'REJECTED';
   timestamp: string;
   reason?: string;
@@ -136,42 +154,34 @@ export interface RejectionLog {
   id: string;
   po_id: string;
   approver_id: string;
-  approver_role: UserRoleType;
+  approver_role: UserRole;
   reason: string;
   timestamp: string;
 }
 
-export interface PurchaseOrder {
-  id: string;
-  po_number: string;
+export interface PurchaseOrder extends POHeader {
   requester_id: string;
-  po_date: string;
-  status: POStatusType;
-  
+
   total_amount: number;
   subtotal: number;
   vat_total: number;
-  currency: string;
-  
+
   vendor_id: string;
-  vendor_snapshot?: Vendor; // Snapshot of vendor at time of PO
+  vendor_snapshot?: Vendor;
   purchaser_profile_id: string;
-  purchaser_snapshot?: PurchaserProfile; // Snapshot of purchaser at time of PO
-  
-  quote_date?: string;
-  quote_ref?: string;
-  
+  purchaser_snapshot?: PurchaserProfile;
+
   items: PurchaseOrderItem[];
   terms: PurchaseOrderTerms;
-  
+
   created_at: string;
   updated_at: string;
   submitted_at?: string;
   approved_at?: string;
   closed_at?: string;
-  
-  current_approver_role?: UserRoleType; // If pending approval
-  
+
+  current_approver_role?: UserRole;
+
   approvals: ApprovalRecord[];
   rejections: RejectionLog[];
 }
@@ -179,10 +189,10 @@ export interface PurchaseOrder {
 export interface Notification {
   id: string;
   recipient_id: string;
-  type: NotificationTypeType;
+  type: NotificationType;
   title: string;
   message: string;
-  status: NotificationStatusType;
+  status: NotificationStatus;
   created_at: string;
   link?: string;
 }

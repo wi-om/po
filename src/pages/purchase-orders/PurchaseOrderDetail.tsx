@@ -1,6 +1,7 @@
+
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { purchaseOrders } from '../../mock/data';
+import { PORepository } from '../../utils/storage';
 import { POStatus, UserRole } from '../../types';
 import { useAuth } from '../../context/AuthContext';
 import { Button, Card, CardContent, CardHeader, CardTitle, Badge } from '../../components/ui/base';
@@ -12,7 +13,7 @@ const PurchaseOrderDetail: React.FC = () => {
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
     const { user } = useAuth();
-    const po = purchaseOrders.find(p => p.id === id) || purchaseOrders[0]; // Fallback to first for mock
+    const [po, setPo] = useState(PORepository.getById(id || ''));
 
     const [isApproveModalOpen, setIsApproveModalOpen] = useState(false);
     const [isRejectModalOpen, setIsRejectModalOpen] = useState(false);
@@ -25,15 +26,20 @@ const PurchaseOrderDetail: React.FC = () => {
         po.current_approver_role === user.role;
 
     const handleApprove = () => {
-        po.status = POStatus.APPROVED;
-        po.approved_at = new Date().toISOString();
+        if (!po) return;
+        const updated = { ...po, status: POStatus.APPROVED, approved_at: new Date().toISOString() };
+        PORepository.save(updated as any);
+        setPo(updated as any);
         alert('PO Approved Successfully!');
         setIsApproveModalOpen(false);
         navigate('/purchase-orders');
     };
 
     const handleReject = () => {
-        po.status = POStatus.REJECTED;
+        if (!po) return;
+        const updated = { ...po, status: POStatus.REJECTED };
+        PORepository.save(updated as any);
+        setPo(updated as any);
         alert(`PO Rejected: ${rejectionReason}`);
         setIsRejectModalOpen(false);
         navigate('/purchase-orders');
@@ -98,42 +104,110 @@ const PurchaseOrderDetail: React.FC = () => {
 
                             <div className="mt-8">
                                 <h3 className="font-semibold mb-4">Line Items</h3>
-                                <div className="border rounded-lg overflow-hidden">
-                                    <table className="w-full text-sm">
-                                        <thead className="bg-gray-50 dark:bg-gray-800">
-                                            <tr>
-                                                <th className="p-3 text-left">Item</th>
-                                                <th className="p-3 text-right">Qty</th>
-                                                <th className="p-3 text-right">Price</th>
-                                                <th className="p-3 text-right">Total</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {po.items.map((item) => (
-                                                <tr key={item.id} className="border-t">
-                                                    <td className="p-3">
-                                                        <p className="font-medium">{item.description}</p>
-                                                        <span className="text-xs text-gray-500">{item.line_type}</span>
-                                                    </td>
-                                                    <td className="p-3 text-right">{item.quantity}</td>
-                                                    <td className="p-3 text-right">{formatCurrency(item.unit_price, po.currency)}</td>
-                                                    <td className="p-3 text-right">{formatCurrency(item.line_total, po.currency)}</td>
+                                <div className=" rounded-lg overflow-hidden">
+                                    <div className="w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                                        <table className="w-full text-sm">
+
+                                            {/* HEADER */}
+                                            <thead className="bg-slate-50 sticky top-0 z-10 border-b border-slate-200">
+                                                <tr className="text-xs uppercase tracking-wider text-slate-500">
+                                                    <th className="px-6 py-4 text-left font-semibold">Item</th>
+                                                    <th className="px-6 py-4 text-right font-semibold w-28">Qty</th>
+                                                    <th className="px-6 py-4 text-right font-semibold w-32">Unit Price</th>
+                                                    <th className="px-6 py-4 text-right font-semibold w-36">Line Total</th>
                                                 </tr>
-                                            ))}
-                                            <tr className="bg-gray-50 font-medium">
-                                                <td colSpan={3} className="p-3 text-right">Subtotal</td>
-                                                <td className="p-3 text-right">{formatCurrency(po.subtotal, po.currency)}</td>
-                                            </tr>
-                                            <tr className="bg-gray-50 font-medium">
-                                                <td colSpan={3} className="p-3 text-right">VAT</td>
-                                                <td className="p-3 text-right">{formatCurrency(po.vat_total, po.currency)}</td>
-                                            </tr>
-                                            <tr className="bg-gray-100 font-bold text-lg">
-                                                <td colSpan={3} className="p-3 text-right">Grand Total</td>
-                                                <td className="p-3 text-right">{formatCurrency(po.total_amount, po.currency)}</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                                            </thead>
+
+                                            {/* BODY */}
+                                            <tbody className="divide-y divide-slate-100">
+                                                {po.items.map((item) => (
+                                                    <tr
+                                                        key={item.id}
+                                                        className="hover:bg-slate-50 transition-colors duration-150"
+                                                    >
+                                                        {/* ITEM COLUMN */}
+                                                        <td className="px-6 py-5 align-top">
+                                                            <div className="space-y-1">
+                                                                <p className="font-semibold text-slate-800">
+                                                                    {item.description || "—"}
+                                                                </p>
+
+                                                                {item.item_name && (
+                                                                    <p className="text-xs text-slate-500">
+                                                                        {item.item_name}
+                                                                    </p>
+                                                                )}
+
+                                                                {item.description_lines?.map((line, i) => (
+                                                                    <p
+                                                                        key={i}
+                                                                        className="text-xs text-slate-500 pl-3 border-l-2 border-slate-200"
+                                                                    >
+                                                                        {line}
+                                                                    </p>
+                                                                ))}
+
+                                                                <span className="inline-block mt-2 px-2 py-0.5 text-[10px] font-semibold tracking-wide uppercase rounded-md bg-blue-50 text-blue-600">
+                                                                    {item.line_type}
+                                                                </span>
+                                                            </div>
+                                                        </td>
+
+                                                        {/* QTY */}
+                                                        <td className="px-6 py-5 text-right align-top">
+                                                            <div className="font-medium text-slate-700">
+                                                                {item.quantity}
+                                                                <span className="ml-1 text-xs text-slate-400">
+                                                                    {item.uom}
+                                                                </span>
+                                                            </div>
+                                                        </td>
+
+                                                        {/* UNIT PRICE */}
+                                                        <td className="px-6 py-5 text-right align-top font-mono text-slate-600">
+                                                            {formatCurrency(item.unit_price, po.currency)}
+                                                        </td>
+
+                                                        {/* LINE TOTAL */}
+                                                        <td className="px-6 py-5 text-right align-top font-mono font-semibold text-slate-900">
+                                                            {formatCurrency(item.line_total, po.currency)}
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+
+                                            {/* FOOTER */}
+                                            <tfoot className="border-t border-slate-200 bg-slate-50">
+                                                <tr>
+                                                    <td colSpan={3} className="px-6 py-3 text-right text-xs uppercase tracking-wider text-slate-500 font-medium">
+                                                        Subtotal
+                                                    </td>
+                                                    <td className="px-6 py-3 text-right font-mono text-slate-700">
+                                                        {formatCurrency(po.subtotal, po.currency)}
+                                                    </td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td colSpan={3} className="px-6 py-3 text-right text-xs uppercase tracking-wider text-slate-500 font-medium">
+                                                        VAT Total
+                                                    </td>
+                                                    <td className="px-6 py-3 text-right font-mono text-slate-700">
+                                                        {formatCurrency(po.vat_total, po.currency)}
+                                                    </td>
+                                                </tr>
+
+                                                <tr className="bg-white">
+                                                    <td colSpan={3} className="px-6 py-5 text-right text-sm font-semibold text-slate-800 uppercase tracking-wide">
+                                                        Grand Total
+                                                    </td>
+                                                    <td className="px-6 py-5 text-right text-xl font-bold font-mono text-blue-600">
+                                                        {formatCurrency(po.total_amount, po.currency)}
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+
                                 </div>
                             </div>
                         </CardContent>
